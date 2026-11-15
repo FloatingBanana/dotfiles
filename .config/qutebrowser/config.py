@@ -2,12 +2,15 @@ import os
 
 config.load_autoconfig()
 c.content.javascript.clipboard = "access"
-c.qt.args = ['enable-features=PictureInPicture,MiddleClickAutoScroll']
-c.qt.environ = {"QTWEBENGINE_FORCE_USE_GBM": "0"}
+# c.qt.environ = {"QTWEBENGINE_FORCE_USE_GBM": "0"}
 
 config.bind(';;', 'hint links spawn webtorrent --mpv {hint-url}')
 config.bind('<Ctrl-e>', 'rl-accept', mode="insert")
 config.bind('<F8>', 'spawn -u "reload-bookmarks.sh"')
+config.bind('<Alt-Shift-p>', 'spawn --userscript qute-keepassxc --key E24EF17925B952EE950FB0FAFADE1D53DF3702EA', mode='insert')
+config.bind('<Alt-Shift-t>', 'spawn --userscript qute-keepassxc --key E24EF17925B952EE950FB0FAFADE1D53DF3702EA --totp', mode='insert')
+config.bind('pw', 'spawn --userscript qute-keepassxc --key E24EF17925B952EE950FB0FAFADE1D53DF3702EA', mode='normal')
+config.bind('pW', 'spawn --userscript qute-keepassxc --key E24EF17925B952EE950FB0FAFADE1D53DF3702EA --totp', mode='normal')
 
 with open(os.path.expanduser("~/.cache/wal/colors"), "r") as file:
     colors = [line.strip() for line in file]

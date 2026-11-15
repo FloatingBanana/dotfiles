@@ -254,6 +254,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 hl.bind("XF86Calculator",  hl.dsp.exec_cmd("rofi -show calc -modi calc -no-show-match -no-sort"))
+hl.bind("PRINT",  hl.dsp.exec_cmd('grim -g "$(slurp)" "$HOME/Pictures/Screenshots/$(date).png"'))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
