@@ -38,7 +38,12 @@ vim.lsp.config('zls', {
 	}
 })
 
-vim.lsp.config('qmlls', {cmd = {'qmlls6'}})
+vim.lsp.config('qmlls', {
+	cmd = {'qmlls6'},
+	on_attach = function (client, bufnr)
+		client.server_capabilities.semanticTokensProvider = nil
+	end
+})
 
 vim.lsp.enable('pyright')
 vim.lsp.enable('clangd')

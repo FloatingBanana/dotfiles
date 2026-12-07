@@ -9,7 +9,7 @@ import qs.elements
 RadioButton {
 	id: root
 
-	contentItem: DisplayText {
+	contentItem: CustomText {
 		text: root.text
 		verticalAlignment: Text.AlignVCenter
 		leftPadding: root.indicator.width + root.spacing

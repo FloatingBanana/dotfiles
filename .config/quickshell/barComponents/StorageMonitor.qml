@@ -1,6 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.style
@@ -8,26 +6,15 @@ import qs.elements
 
 DisplayText {
 	id: root
-	property var info
+	onPressed: () => Quickshell.execDetached({command: ["sh", "-c", "~/scripts/mount-partitions.sh"]})
+	onHoveredChanged: () => mountpointsProc.running = root.hovered
 
-	CustomTooltip {
-		id: tooltip
-		target: root
-
-		Process {
-			command: ["sh", "-c", "lsblk -o NAME,SIZE,FSUSED,FSUSE%,MOUNTPOINT | column -t -o '     '"]
-			stdout: StdioCollector {
-				onStreamFinished: tooltip.text = text
-			}
-			running: tooltip.visible
+	Process {
+		id: mountpointsProc
+		command: ["sh", "-c", "lsblk -o NAME,SIZE,FSUSED,FSUSE%,MOUNTPOINT | column -t -o '     '"]
+		stdout: StdioCollector {
+			onStreamFinished: root.tooltipText = text
 		}
-	}
-
-	MouseArea {
-		anchors.fill: parent
-		hoverEnabled: true
-		onHoveredChanged: containsMouse ? tooltip.show() : tooltip.close()
-		onClicked: Quickshell.execDetached({command: ["sh", "-c", "~/scripts/mount-partitions.sh"]})
 	}
 
 	Process {

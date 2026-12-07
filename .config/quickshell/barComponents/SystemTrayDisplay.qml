@@ -26,13 +26,7 @@ RowLayout {
 		id: passiveTrayIcon
 		text: passiveArea.visible ? "" : ""
 		visible: root.passiveItems.length > 0
-		
-		MouseArea {
-			anchors.fill: parent
-			onClicked: {
-				passiveArea.visible = !passiveArea.visible
-			}
-		}
+		onPressed: () => passiveArea.visible = !passiveArea.visible
 	}
 
 	RowLayout {

@@ -13,13 +13,9 @@ import qs.elements
 DisplayText {
 	id: root
 	text: "  "
+	onPressed: () => popup.show()
 
 	required property ShellScreen currentScreen
-
-	MouseArea {
-		anchors.fill: parent
-		onClicked: popup.show()
-	}
 
 	CustomPopup {
 		id: popup
@@ -163,11 +159,10 @@ DisplayText {
 							}
 						}
 
-						DisplayText {
+						CustomText {
 							text: ""
 							visible: modelData.actions.length > 0
 							color: card.ListView.isCurrentItem ? Style.colBg : Style.colFg
-							font.pixelSize: Style.fontSize
 							Layout.alignment: Qt.AlignCenter
 
 							MouseArea {

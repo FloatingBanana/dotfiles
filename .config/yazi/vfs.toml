@@ -1,0 +1,19 @@
+[sftp.thales-pc]
+host = "thales-pc"
+user = "thales"
+port = 22
+
+[sftp.thales-workpc]
+host = "thales-workpc"
+user = "thales"
+port = 22
+
+[sftp.j2core]
+host = "j2core"
+user = "thales"
+port = 8022
+
+[sftp.redmi-15c]
+host = "redmi-15c"
+user = "thales"
+port = 8022

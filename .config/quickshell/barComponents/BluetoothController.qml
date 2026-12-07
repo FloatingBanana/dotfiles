@@ -22,17 +22,12 @@ DisplayText {
 		}
 		return "󰂯"
 	}
+	onPressed: (pressedButtons) => {
+		if (pressedButtons & Qt.LeftButton) devicesPopup.show()
+		if (pressedButtons & Qt.MiddleButton) root.adapter.enabled = !root.adapter.enabled
+	}
 
 	property BluetoothAdapter adapter: Bluetooth.defaultAdapter
-
-	MouseArea {
-		anchors.fill: parent
-		acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-		onPressed: {
-			if (pressedButtons & Qt.LeftButton) devicesPopup.show()
-			if (pressedButtons & Qt.MiddleButton) root.adapter.enabled = !root.adapter.enabled
-		}
-	}
 
 	CustomPopup {
 		id: devicesPopup
@@ -102,7 +97,18 @@ DisplayText {
 					}
 					CustomButton {
 						text: itemLayout.modelData.paired ? "Unpair" : (itemLayout.modelData.pairing ? "Cancel" : "Pair")
-						onClicked: itemLayout.modelData.paired ? itemLayout.modelData.forget() : (itemLayout.modelData.pairing ? itemLayout.modelData.cancelPair() : itemLayout.modelData.pair())
+						onClicked: {
+							if (itemLayout.modelData.paired) {
+								itemLayout.modelData.forget()
+							} else {
+								 if (itemLayout.modelData.pairing) {
+									 itemLayout.modelData.cancelPair()
+								 } else {
+									 // itemLayout.modelData.pair()
+									 itemLayout.modelData.connect()
+								 }
+							}
+						}
 					}
 				}
 			}

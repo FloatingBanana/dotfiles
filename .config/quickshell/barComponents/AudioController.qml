@@ -14,6 +14,11 @@ DisplayText {
 	color: sink.audio.muted ? Style.colWarning : Style.colFg
 	text: ` ${String(Math.round(sink.audio.volume * 100)).padStart(2, " ")}%`
 	visible: sink !== null
+	onPressed: (pressedButtons) => {
+		if (pressedButtons & Qt.LeftButton) sliderPopup.show()
+		if (pressedButtons & Qt.RightButton) sinkListPopup.show()
+		if (pressedButtons & Qt.MiddleButton) root.sink.audio.muted = !root.sink.audio.muted
+	}
 
 	property PwNode sink: Pipewire.defaultAudioSink
 
@@ -22,16 +27,6 @@ DisplayText {
 		objects: Pipewire.nodes.values.filter(n => n.audio != null)
 	}
 		
-	MouseArea {
-		anchors.fill: parent
-		acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-		onPressed: {
-			if (pressedButtons & Qt.LeftButton) sliderPopup.show()
-			if (pressedButtons & Qt.RightButton) sinkListPopup.show()
-			if (pressedButtons & Qt.MiddleButton) root.sink.audio.muted = !root.sink.audio.muted
-		}
-	}
-
 	CustomPopup {
 		id: sliderPopup
 		width: 200
@@ -70,7 +65,7 @@ DisplayText {
 			anchors.centerIn: parent
 			spacing: 10
 
-			DisplayText { text: "Sources:" }
+			CustomText { text: "Sources:" }
 
 			Repeater {
 				//model: tracker.objects.filter(node => !node.isSink)
@@ -82,12 +77,8 @@ DisplayText {
 
 					DisplayText {
 						text: "   " + root.getNodeName(inputItemLayout.modelData)
-
-						MouseArea {
-							anchors.fill: parent
-							acceptedButtons: Qt.RightButton
-							visible: inputItemLayout.modelData.audio != null && inputItemLayout.modelData.audio.channels.length > 0
-							onClicked: {
+						onPressed: () => {
+							if (inputItemLayout.modelData.audio != null && inputItemLayout.modelData.audio.channels.length > 0) {
 								channelListPopup.selectedNode = inputItemLayout.modelData
 								sinkListPopup.close()
 								channelListPopup.show()
@@ -108,7 +99,7 @@ DisplayText {
 				}
 			}
 
-			DisplayText { text: "Sinks:" }
+			CustomText { text: "Sinks:" }
 
 			Repeater {
 				model: tracker.objects.filter(node => node.isSink)
@@ -164,7 +155,7 @@ DisplayText {
 			anchors.centerIn: parent
 			spacing: 10
 
-			DisplayText { text: root.getNodeName(channelListPopup.selectedNode) }
+			CustomText { text: root.getNodeName(channelListPopup.selectedNode) }
 
 			Repeater {
 				model: channelListPopup.selectedNode.audio?.channels
@@ -174,7 +165,7 @@ DisplayText {
 					required property var modelData
 					required property int index
 
-					DisplayText {
+					CustomText {
 						text: "   " + PwAudioChannel.toString(channelItemLayout.modelData)
 					}
 

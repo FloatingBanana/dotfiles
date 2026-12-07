@@ -6,11 +6,7 @@ import qs.elements
 DisplayText {
 	id: root
 	text: " 󰐥 "
-
-	MouseArea {
-		anchors.fill: parent
-		onClicked: Quickshell.execDetached({
-			command: ["sh", "-c", "$HOME/scripts/powermenu.sh"]
-		})
-	}
+	onPressed: () => Quickshell.execDetached({
+		command: ["sh", "-c", "$HOME/scripts/powermenu.sh"]
+	})
 }

@@ -21,16 +21,16 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("QS_ICON_THEME", "Papirus")
 
 hl.monitor({
-		output = "DP-2",
-		position = "1920x0",
-		mode = "1366x768@60",
+	output = "DP-2",
+	position = "1920x0",
+	mode = "1366x768@60",
 })
 
 hl.monitor({
-		output = "HDMI-A-1",
-		position = "0x0",
-		mode = "1920x1080@75",
-    vrr = 2,
+	output = "HDMI-A-1",
+	position = "0x0",
+	mode = "1920x1080@75",
+	vrr = 2,
 })
 
 hl.on("hyprland.start", function ()
@@ -47,45 +47,45 @@ end)
 
 
 local visual = {
-    general = {
-        gaps_in  = 2,
-        gaps_out = 10,
-        border_size = 2,
-        col = {
-            active_border   = { colors = {colors[2], colors[2], colors[3]}, angle = 45 },
-            inactive_border = colors.background,
-        },
+	general = {
+		gaps_in  = 2,
+		gaps_out = 10,
+		border_size = 2,
+		col = {
+			active_border   = { colors = {colors[2], colors[2], colors[3]}, angle = 45 },
+			inactive_border = colors.background,
+		},
 
-        resize_on_border = true,
-        allow_tearing = false,
-        layout = "dwindle",
-    },
+		resize_on_border = true,
+		allow_tearing = false,
+		layout = "dwindle",
+	},
 
-    decoration = {
-        rounding       = 5,
-        rounding_power = 2,
+	decoration = {
+		rounding       = 5,
+		rounding_power = 2,
 
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+		active_opacity   = 1.0,
+		inactive_opacity = 1.0,
 
-        shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
-        },
+		shadow = {
+			enabled      = true,
+			range        = 4,
+			render_power = 3,
+			color        = 0xee1a1a1a,
+		},
 
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
-        },
-    },
+		blur = {
+			enabled   = true,
+			size      = 3,
+			passes    = 1,
+			vibrancy  = 0.1696,
+		},
+	},
 
-    animations = {
-        enabled = true,
-    },
+	animations = {
+		enabled = true,
+	},
 }
 hl.config(visual)
 
@@ -156,6 +156,12 @@ hl.config({
             output = "current"
         }
     },
+    cursor = {
+	invisible = false,
+	no_hardware_cursors = true,
+	enable_hyprcursor = true,
+	hide_on_tablet = false,
+    },
 })
 
 ---------------------
@@ -166,7 +172,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + Q",              hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W",              hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + escape",         hl.dsp.window.close())
-hl.bind(mainMod .. " + SHIFT + escape", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
+hl.bind(mainMod .. " + SHIFT + escape", hl.dsp.exit())
 hl.bind(mainMod .. " + E",              hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",              hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space",          hl.dsp.global("quickshell:apprunner"))

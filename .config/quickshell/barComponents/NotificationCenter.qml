@@ -7,13 +7,9 @@ import qs.elements
 DisplayText {
 	id: root
 	text: history.count > 0 ? "󱅫" : "󰂚"
+	onPressed: () => popup.show()
 
 	required property ListModel history
-
-	MouseArea {
-		anchors.fill: parent
-		onClicked: popup.show()
-	}
 
 	CustomPopup {
 		id: popup
@@ -37,11 +33,7 @@ DisplayText {
 				DisplayText {
 					text: "Clear"
 					font.pixelSize: Style.fontSize * 0.75
-
-					MouseArea {
-						anchors.fill: parent
-						onClicked: root.history.clear()
-					}
+					onPressed: () => root.history.clear()
 				}
 			}
 
@@ -84,11 +76,7 @@ DisplayText {
 					DisplayText {
 						text: "x"
 						anchors {margins: 5; top: parent.top; right: parent.right}
-
-						MouseArea {
-							anchors.fill: parent
-							onClicked: root.history.remove(card.index)
-						}
+						onPressed: () => root.history.remove(card.index)
 					}
 				}
 			}

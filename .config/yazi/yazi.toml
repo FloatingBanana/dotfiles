@@ -3,7 +3,12 @@ show_hidden = true
 linemode = "size"
 
 [preview]
-image_delay = 0
+max_width = 600
+max_height = 900
+image_quality = 75
+image_filter = "triangle"
+image_delay = 30
+image_cache = "/mnt/storage/tmp/yazi"
 
 [opener]
 edit = [
@@ -11,7 +16,8 @@ edit = [
 	{run = 'libreoffice %s', orphan = true},
 ]
 image = [
-			{run = "chafa %s --clear -d inf", block = true}
+	{run = "chafa %s --clear -d inf", block = true},
+	{run = "imv %s", block = true},
 ]
 wine = [
 	{run = 'wine %s', orphan = true},

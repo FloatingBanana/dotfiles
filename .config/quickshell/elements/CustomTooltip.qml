@@ -18,7 +18,7 @@ CustomPopup {
 	property Item target
 	property string text
 
-	DisplayText {
+	CustomText {
 		id: tooltipText
 		text: tooltip.text
 		anchors.centerIn: parent

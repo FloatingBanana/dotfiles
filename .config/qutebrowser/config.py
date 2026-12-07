@@ -3,6 +3,12 @@ import os
 config.load_autoconfig()
 c.content.javascript.clipboard = "access"
 # c.qt.environ = {"QTWEBENGINE_FORCE_USE_GBM": "0"}
+c.fileselect.handler = "external"
+
+c.fileselect.single_file.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
+c.fileselect.multiple_files.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
+c.fileselect.folder.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
+
 
 config.bind(';;', 'hint links spawn webtorrent --mpv {hint-url}')
 config.bind('<Ctrl-e>', 'rl-accept', mode="insert")

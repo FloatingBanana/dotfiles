@@ -11,6 +11,7 @@ import qs.elements
 
 DisplayText {
 	id: root
+	onPressed: () => calendarPopup.show()
 
 	Timer {
 		interval: 10000
@@ -18,12 +19,6 @@ DisplayText {
 		repeat: true
 		onTriggered: root.text =  Qt.formatDateTime(new Date(), "ddd dd/MM/yy HH:mm")
 		triggeredOnStart: true
-	}
-
-	MouseArea {
-		anchors.fill: parent
-		acceptedButtons: Qt.LeftButton
-		onPressed: calendarPopup.show()
 	}
 
 	CustomPopup {
@@ -53,14 +48,10 @@ DisplayText {
 
 				DisplayText {
 					text: Qt.formatDateTime(new Date(calendarMonth.year, calendarMonth.month), "MMMM yyyy")
-
-					MouseArea {
-						anchors.fill: parent
-						onClicked: {
-							var currDate = new Date()
-							calendarMonth.month = currDate.getMonth()
-							calendarMonth.year = currDate.getFullYear()
-						}
+					onPressed: () => {
+						var currDate = new Date()
+						calendarMonth.month = currDate.getMonth()
+						calendarMonth.year = currDate.getFullYear()
 					}
 				}
 
