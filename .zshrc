@@ -15,6 +15,7 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="flazz"
 COMPLETION_WAITING_DOTS="true"
 HIST_STAMPS="dd/mm/yyyy"
+DISABLE_MAGIC_FUNCTIONS=true
 
 plugins=(
 	git
