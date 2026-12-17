@@ -1,13 +1,23 @@
 import os
 
-config.load_autoconfig()
-c.content.javascript.clipboard = "access"
-# c.qt.environ = {"QTWEBENGINE_FORCE_USE_GBM": "0"}
 c.fileselect.handler = "external"
-
 c.fileselect.single_file.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
 c.fileselect.multiple_files.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
 c.fileselect.folder.command = ["foot", "-e", "yazi", "--chooser-file", "{}"]
+c.editor.command = ["foot", "-e", "nvim", "{file}", "-c", "normal {line}G{column0}l"]
+c.auto_save.session = True
+c.session.lazy_restore = True
+c.downloads.location.suggestion = "both"
+c.content.autoplay = False
+c.content.blocking.enabled = True
+c.content.javascript.clipboard = "access"
+c.content.pdfjs = False
+c.url.default_page = "https://www.google.com"
+c.url.start_pages = "https://www.google.com"
+c.url.searchengines = {
+        "DEFAULT": "https://www.google.com/search?q={}",
+        "wiki": "https://en.wikipedia.org/w/index.php?search={}",
+}
 
 
 config.bind(';;', 'hint links spawn webtorrent --mpv {hint-url}')
